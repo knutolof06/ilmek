@@ -20,6 +20,8 @@ const $ = (id) => document.getElementById(id);
 const sakin = matchMedia('(prefers-reduced-motion: reduce)');
 const saz = new Saz();
 const ANAHTAR = 'ilmek.taslak.1';
+// Herkese açık sayfa. İndirilen resmin altında yazar ki kilimi alan nerede okuyacağını bilsin.
+const ADRES = 'knutolof06.github.io/ilmek';
 const EN_UZUN = 4000;        // harf; en kötü durumda bile EN_COK_SIMGE altında kalır
 const EN_KISA_SOZ = 8;
 
@@ -332,7 +334,7 @@ function indir() {
   const { boy, gizli, metin } = dokuma;
   $('indiYazi').textContent = gizli
     ? `${metin.length} harflik mektup ${boy.hucre} motifin içinde, mühürlü. Sözü bilmeyen yalnız bir kilim görür.`
-    : `${metin.length} harflik mektup ${boy.hucre} motifin içinde. Resmini gönder; alan kişi bu sayfada “Oku”yu seçip mektubu açar.`;
+    : `${metin.length} harflik mektup ${boy.hucre} motifin içinde. Resmini gönder; alan kişi ${ADRES} adresinde “Oku”yu seçip mektubu açar.`;
   $('kunye').textContent = KUNYE_BOS();
   aracSec(null);
   denetle();
@@ -413,12 +415,14 @@ function kilimResmi() {
   const olcek = Math.max(3, Math.min(6, Math.floor(3000 / kilim.Y)));
   const r = kilimCiz(kilim, olcek, { pay: 8, sacak: 10, zemin });
   hasarCiz(r, kilim, hasar, olcek, 8 * olcek, 18 * olcek, zemin);
-  const t = tuvalYap(r.en, r.boy + 9 * olcek), c = t.getContext('2d');
+  const t = tuvalYap(r.en, r.boy + 15 * olcek), c = t.getContext('2d');
   c.fillStyle = '#fff'; c.fillRect(0, 0, t.width, t.height);
   c.putImageData(new ImageData(r.px, r.en, r.boy), 0, 0);
   c.fillStyle = '#3a3f5c'; c.textAlign = 'center';
   c.font = `500 ${5.4 * olcek}px "Alegreya Sans","Segoe UI",sans-serif`;
-  c.fillText('Bu kilim bir mektup. İlmek ile okunur.', t.width / 2, r.boy + 2 * olcek);
+  c.fillText('Bu kilim bir mektup. Okumak için:', t.width / 2, r.boy + 2 * olcek);
+  c.font = `700 ${6.4 * olcek}px "Alegreya Sans","Segoe UI",sans-serif`;
+  c.fillText(ADRES, t.width / 2, r.boy + 9.5 * olcek);
   return t;
 }
 

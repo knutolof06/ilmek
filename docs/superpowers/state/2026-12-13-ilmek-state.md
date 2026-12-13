@@ -1,7 +1,7 @@
 # İlmek — Aktif State
 
 **Başlangıç:** 2026-12-13
-**Durum:** ilk sürüm tamam
+**Durum:** yayında
 
 ## Fikir
 Mektubu 16 geleneksel Anadolu motifiyle kilime dokuyan, kilimin fotoğrafından geri okuyan
@@ -17,6 +17,8 @@ tek dosyalık web uygulaması. Sunucu yok, bağımlılık yok.
 
 - 2026-12-13: Review (sonnet + haiku): 8000 simge sınırı, mühürleme yarışı, kamera sızıntısı, kısa söz, gizlenen bitir düğmesi düzeltildi. Google Fonts isteği bilerek bırakıldı (README'de yazılı).
 - 2026-12-13: Artifact: https://claude.ai/artifact/KT6B3cK2wmVyjdWsL5fyey (slug 956905a1-3378-45bd-bd74-b93c989a2a8a, downloads yeteneği). Yeniden yayımlarken dist/ilmek.html -> index.html.
+
+- 2026-12-13: GitHub: https://github.com/knutolof06/ilmek (herkese açık). Pages: https://knutolof06.github.io/ilmek/ ; master push -> test -> derle -> yayın.
 
 ## Bağlam Pinleri
 - `src/cekirdek/` — sıkıştırma, hata düzeltme, mühür, paketleme

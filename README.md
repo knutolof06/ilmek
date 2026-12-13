@@ -6,6 +6,8 @@ mesajı taşıyan kilimin kendisidir.
 
 ## Açmak
 
+Herkese açık sayfa: https://knutolof06.github.io/ilmek/ (telefonda kamerayla okuma burada çalışır)
+
 `dist/ilmek.html` dosyasına çift tıkla. Geliştirirken ya da kamerayla okurken:
 
 ```powershell
@@ -52,6 +54,8 @@ npm test
 ```powershell
 npm run derle
 ```
+
+`master`a gönderilen her değişiklik, testler geçerse kendiliğinden yayımlanır (`.github/workflows/yayin.yml`).
 
 ## Sınırlar
 
