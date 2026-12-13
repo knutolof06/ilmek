@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>İlmek</title>
+<meta name="claude:search" content="Bir mektubu Anadolu kilimine dokuyan tezgâh. Yazılan metin 16 geleneksel motife dönüşür, kilim satır satır dokunur, resim olarak indirilir; kilimin fotoğrafı yüklenince mektup geri okunur. Çivit mavisi duvarda asılı kırmızı, lacivert, sarı kilim. Motifli gizli mesaj, kilim QR kodu, steganografi, dokuma deseni.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Cpath fill='%23a11d22' d='M0 0h11v11H0z'/%3E%3Cpath fill='%23fff' d='M5 0h1v1h1v1h1v1h1v1h1v1h1v1h-1v1H9v1H8v1H7v1H6v1H5v-1H4V9H3V8H2V7H1V6H0V5h1V4h1V3h1V2h1V1h1z'/%3E%3Cpath fill='%2322356f' d='M5 2h1v1h1v1h1v1h1v1H8v1H7v1H6v1H5V8H4V7H3V6H2V5h1V4h1V3h1z'/%3E%3Cpath fill='%23fff' d='M5 5h1v1H5z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Alegreya:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="#atolye" aria-label="İlmek"><canvas id="marka" aria-hidden="true"></canvas></a>
+  <div class="mod" role="group" aria-label="Ne yapmak istiyorsun">
+    <button type="button" id="modDoku" aria-pressed="true">Dokut</button>
+    <button type="button" id="modOku" aria-pressed="false">Oku</button>
+  </div>
+  <button type="button" id="sesDugme" class="sade">Ses açık</button>
+</header>
+
+<main id="atolye" class="atolye">
+  <section class="sahne" aria-label="Tezgâh">
+    <canvas id="perde" role="application" tabindex="0" aria-describedby="kunye" aria-label="Tezgâhta dokunan kilim"></canvas>
+    <canvas id="foto" hidden role="application" tabindex="0" aria-label="Okunan fotoğraf"></canvas>
+    <div class="alt">
+      <p id="kunye" aria-live="polite"></p>
+      <button type="button" id="mercek" class="sade" aria-pressed="false">Büyüteç</button>
+    </div>
+  </section>
+
+  <section class="masa" id="panelDoku" aria-label="Mektup yaz">
+    <div id="yazim">
+      <h1>Mektubunu kilime dok</h1>
+      <p class="giris">Yazdığın her söz motife döner. Kilimin fotoğrafı kimin eline geçerse, mektubu ondan geri okur.</p>
+      <div class="kagit">
+        <label class="satir"><span>Kime</span><input id="kime" maxlength="28" autocomplete="off" spellcheck="false"></label>
+        <label class="gizli" for="metin">Mektup</label>
+        <textarea id="metin" maxlength="4000" spellcheck="false" rows="8" placeholder="Söyleyemediğini yaz."></textarea>
+        <label class="satir"><span>Kimden</span><input id="kimden" maxlength="22" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="doluluk"><div class="cubuk"><i id="dolu"></i></div><p id="boyYazi"></p></div>
+      <div class="muhur">
+        <button type="button" id="bitir" class="ana">Dokumayı bitir</button>
+        <label class="onay"><input type="checkbox" id="muhurlu"><span>Mühürle</span></label>
+        <div id="sozAlan" class="alan" hidden><label for="soz">Mühür sözü: mektubu yalnız bunu bilen açar</label><input id="soz" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ör. avludaki dut ağacı"><p class="not">Sözü karşındakine başka yoldan ilet; unutulursa mektup açılamaz. Kime ve kimden kilimde açık yazar. Mühürlü mektubun taslağı saklanmaz.</p></div>
+      </div>
+
+      <fieldset class="boyalar"><legend>Boya</legend><div id="boyalar"></div></fieldset>
+
+      <div class="ikili">
+        <div class="alan"><label for="tema">Göbek motifi</label><select id="tema"></select></div>
+        <div class="alan"><label for="bordur">Bordür</label><select id="bordur"><option value="0">Suyolu</option><option value="1">Muska dizisi</option><option value="2">Çengel</option></select></div>
+      </div>
+      <p class="not" id="temaNot"></p>
+
+    </div>
+
+    <div id="indi" hidden>
+      <h1 id="indiBaslik">Kilim tezgâhtan indi</h1>
+      <p class="giris" id="indiYazi"></p>
+      <div class="dugmeler">
+        <button type="button" id="indir" class="ana">Kilimi indir</button>
+        <button type="button" id="cek">Fotoğrafını çek, oku</button>
+        <button type="button" id="cal">Ezgisini çal</button>
+        <button type="button" id="desen">Desen kâğıdı</button>
+      </div>
+      <div class="yiprat">
+        <h2>Yıprat bakalım</h2>
+        <p>Bir araç seç, kilimin üstünde gezdir. Mektubun ne kadar dayandığını gör.</p>
+        <div class="araclar" role="group" aria-label="Yıpratma aracı" id="araclar"></div>
+        <div class="doluluk"><div class="cubuk"><i id="dayanma"></i></div><p id="dayanmaYazi" aria-live="polite"></p></div>
+        <div class="kagit okunan" id="saglam"></div>
+      </div>
+      <button type="button" id="geri" class="sade">Tezgâha dön</button>
+    </div>
+  </section>
+
+  <section class="masa" id="panelOku" aria-label="Kilim oku" hidden>
+    <h1>Kilimi oku</h1>
+    <p class="giris">Resmi buraya bırak, yapıştır ya da fotoğraf seç. Eğik, loş, lekeli olabilir; dıştaki koyu çerçevenin dört köşesi görünsün yeter.</p>
+    <div class="dugmeler">
+      <button type="button" id="sec" class="ana">Fotoğraf seç</button>
+      <button type="button" id="kamera">Kamerayla oku</button>
+      <button type="button" id="ornek">Bulunmuş bir kilimi oku</button>
+    </div>
+    <input type="file" id="dosya" accept="image/*" hidden>
+    <p id="okuDurum" class="durum" role="status"></p>
+    <div id="koseYardim" hidden>
+      <p>Dört tutamacı koyu çerçevenin dış köşelerine sürükle. Klavyeyle: 1-4 köşeyi seçer, oklar taşır.</p>
+      <button type="button" id="koseOku" class="ana">Bu köşelerle oku</button>
+    </div>
+    <form id="muhurForm" hidden>
+      <div class="alan"><label for="acSoz">Mühür sözü</label><input id="acSoz" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <button class="ana">Mührü aç</button>
+    </form>
+    <div class="kagit okunan" id="mektup" hidden></div>
+    <p id="okuNot" class="not"></p>
+  </section>
+</main>
+
+<div class="serit" aria-hidden="true"></div>
+
+<section class="bant kok" id="motifler">
+  <h2>On altı motiflik alfabe</h2>
+  <p class="giris">Kilimdeki her kutu bu motiflerden biridir. Birine dokun, kendi kilimindeki yerleri aydınlansın.</p>
+  <div id="sozluk"></div>
+  <p class="not">Motiflerin anlamı yöreden yöreye, dokuyandan dokuyana değişir. Burada yaygın anlatılan karşılıkları var.</p>
+</section>
+
+<div class="serit" aria-hidden="true"></div>
+
+<section class="bant gece" id="nasil">
+  <h2>Senin mektubun nasıl motife döndü</h2>
+  <ol id="adimlar">
+    <li><h3>Söz kısalır</h3><div id="adimSikis"></div><p>İlmek Türkçeyi önceden çalışmıştır; bir sonraki harfi tahmin eder, yalnız şaşırdığını yazar.</p></li>
+    <li><h3>Her bayt iki motif olur</h3><div id="adimBayt"></div><p>Mektup kilimin alt kenarından başlar; mekik gibi bir soldan bir sağdan ilerler.</p></li>
+    <li><h3>Üst sıralar onarım içindir</h3><div id="adimOnarim"></div><p>Çizik CD'leri ve uzak uzay araçlarının sinyalini okutan yöntemin aynısı. Motiflerin bir bölümü yok olsa da kalanlar eksiği hesaplar.</p></li>
+    <li><h3>Bir motif bilerek yanlıştır</h3><div id="adimKusur"></div><p>Ustaların kilime bile bile bir kusur bıraktığı, çünkü kusursuzluğun insana düşmediği anlatılır. İlmek de bırakır, okurken kendi onarır.</p></li>
+  </ol>
+  <p class="giris son">Mektup bu sayfadan çıkmaz: sunucu yok, taslağın yalnız bu tarayıcıda durur. Kilimin resmini gören herkes onu okuyabilir. Tek kişi okusun istiyorsan mühürle.</p>
+</section>
+
+<dialog id="desenKutu" aria-labelledby="desenBaslik">
+  <div class="kutuUst"><h2 id="desenBaslik">Desen kâğıdı</h2><button type="button" id="desenKapat">Kapat</button></div>
+  <p>Her kare bir ilmek. Kilim, halı ya da kanaviçe: bu çizelgeyle mektubu elinle işleyebilirsin.</p>
+  <div class="dugmeler"><button type="button" id="desenIndir" class="ana">Çizelgeyi indir</button></div>
+  <div class="kaydir"><canvas id="desenTuval"></canvas></div>
+</dialog>
+<dialog id="resimKutu" aria-labelledby="resimBaslik">
+  <div class="kutuUst"><h2 id="resimBaslik">Kilimin resmi</h2><button type="button" id="resimKapat">Kapat</button></div>
+  <p>Resme sağ tıklayıp ya da uzun basıp kaydet.</p>
+  <img id="resim" alt="Dokunan kilim">
+</dialog>
+<div id="birak" hidden><p>Kilimi bırak, okuyayım</p></div>
+<script type="module" src="uygulama.js"></script>
+</body>
+</html>

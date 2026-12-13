@@ -1,0 +1,13 @@
+{
+  "name": "ilmek",
+  "version": "1.0.0",
+  "description": "Mektubu kilime dokuyan, kilimin fotoğrafından geri okuyan tezgâh",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "derle": "node derle.mjs",
+    "ac": "node sun.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

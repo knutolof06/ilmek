@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "ilmek", "runtimeExecutable": "node", "runtimeArgs": ["sun.mjs"], "port": 4173 }
+  ]
+}
